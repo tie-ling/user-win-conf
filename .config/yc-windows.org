@@ -19,7 +19,7 @@ no compression, just copy, volume size 2048m
 
 * import all my registry settings and reboot
 import reg file from install disc
- 
+
 * on another computer Download drivers from official website
 fujitsu install u9311 (without m) driver
 
@@ -99,7 +99,6 @@ right click bitlocker key, use kleopatra to encrypt
 save bitlocker key to password repo
 
 * install office
-
 
 * activate windows
 massgrave.dev

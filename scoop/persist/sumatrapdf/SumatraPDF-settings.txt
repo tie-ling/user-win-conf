@@ -107,8 +107,8 @@ Themes [
 
 # You're not expected to change those manually
 UiLanguage = en
-WindowState = 2
-WindowPos = 951 30 978 1059
+WindowState = 1
+WindowPos = -14 0 1948 2098
 FileStates [
 ]
 SessionData [

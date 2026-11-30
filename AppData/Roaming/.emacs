@@ -83,6 +83,11 @@
   :mode ("\\.nix\\'")
   :ensure t)
 
+(use-package sml-ts-mode
+  :mode ("\\.sml\\'")
+  :ensure t)
+
+
 (use-package ledger-mode
   :ensure t
   :mode ("\\.hledger\\'" "\\.ledger\\'"))
@@ -153,4 +158,8 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(ledger-mode nix-ts-mode pyim pyim-basedict typst-ts-mode vertico)))
+   '(ledger-mode nix-ts-mode pyim pyim-basedict sml-ts-mode typst-ts-mode
+                 vertico))
+ '(woman-manpath
+   '("/usr/man" "/usr/share/man" "/usr/local/man"
+     "c:/users/user/scoop/apps/msys2/current/clang64/share/man")))

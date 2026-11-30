@@ -79,3 +79,106 @@ Windows Registry Editor Version 5.00
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings]
 "ExcludeWUDriversInQualityUpdate"=dword:00000001
+
+; keyboard layout
+; preload en-us, en-us-intl, de-de layout
+[HKEY_CURRENT_USER\Keyboard Layout]
+
+[HKEY_CURRENT_USER\Keyboard Layout\Preload]
+"2"="00020409"
+"1"="00000409"
+"3"="00000407"
+
+[HKEY_CURRENT_USER\Keyboard Layout\ShowToast]
+"Show"=dword:00000001
+
+[HKEY_CURRENT_USER\Keyboard Layout\Substitutes]
+; replace German Qwertz with US-International 
+"00000407"="00020409"
+
+[HKEY_CURRENT_USER\Keyboard Layout\Toggle]
+
+; set locale and region formats to german
+; for office and excel
+[HKEY_CURRENT_USER\Control Panel\International]
+"Locale"="00000407"
+"LocaleName"="de-DE"
+"s1159"=""
+"s2359"=""
+"sCurrency"="€"
+"sDate"="."
+"sDecimal"=","
+"sGrouping"="3;0"
+"sLanguage"="DEU"
+"sList"=";"
+"sLongDate"="dddd, d. MMMM yyyy"
+"sMonDecimalSep"=","
+"sMonGrouping"="3;0"
+"sMonThousandSep"="."
+"sNativeDigits"="0123456789"
+"sNegativeSign"="-"
+"sPositiveSign"=""
+"sShortDate"="dd.MM.yyyy"
+"sThousand"="."
+"sTime"=":"
+"sTimeFormat"="HH:mm:ss"
+"sShortTime"="HH:mm"
+"sYearMonth"="MMMM yyyy"
+"iCalendarType"="1"
+"iCountry"="49"
+"iCurrDigits"="2"
+"iCurrency"="3"
+"iDate"="1"
+"iDigits"="2"
+"NumShape"="1"
+"iFirstDayOfWeek"="0"
+"iFirstWeekOfYear"="2"
+"iLZero"="1"
+"iMeasure"="0"
+"iNegCurr"="8"
+"iNegNumber"="1"
+"iPaperSize"="9"
+"iTime"="1"
+"iTimePrefix"="0"
+"iTLZero"="1"
+
+[HKEY_CURRENT_USER\Control Panel\International\Geo]
+"Nation"="94"
+"Name"="DE"
+
+[HKEY_CURRENT_USER\Control Panel\International\User Profile]
+"Languages"=hex(7):65,00,6e,00,2d,00,55,00,53,00,00,00,64,00,65,00,2d,00,44,00,\
+  45,00,00,00,7a,00,68,00,2d,00,48,00,61,00,6e,00,73,00,2d,00,43,00,4e,00,00,\
+  00,00,00
+"ShowAutoCorrection"=dword:00000001
+"ShowTextPrediction"=dword:00000001
+"ShowCasing"=dword:00000001
+"ShowShiftLock"=dword:00000001
+"UserLocaleFromLanguageProfileOptOut"=dword:00000001
+
+[HKEY_CURRENT_USER\Control Panel\International\User Profile\de-DE]
+"CachedLanguageName"="@Winlangdb.dll,-1092"
+"FeaturesToInstall"=dword:000000e3
+"0407:00020409"=dword:00000001
+
+[HKEY_CURRENT_USER\Control Panel\International\User Profile\en-US]
+"CachedLanguageName"="@Winlangdb.dll,-1121"
+"0409:00000409"=dword:00000001
+
+[HKEY_CURRENT_USER\Control Panel\International\User Profile\zh-Hans-CN]
+"CachedLanguageName"="@Winlangdb.dll,-1650"
+"0804:{81D4E9C9-1D3B-41BC-9E6C-4B40BF79E35E}{FA550B04-5AD7-411F-A5AC-CA038EC515D7}"=dword:00000001
+
+[HKEY_CURRENT_USER\Control Panel\International\User Profile System Backup]
+"Languages"=hex(7):65,00,6e,00,2d,00,55,00,53,00,00,00,00,00
+"ShowAutoCorrection"=dword:00000001
+"ShowTextPrediction"=dword:00000001
+"ShowCasing"=dword:00000001
+"ShowShiftLock"=dword:00000001
+
+[HKEY_CURRENT_USER\Control Panel\International\User Profile System Backup\en-US]
+"0409:00000409"=dword:00000001
+
+[HKEY_CURRENT_USER\Control Panel\International\🌎🌏🌍]
+"Calendar"="Gregorian"
+
