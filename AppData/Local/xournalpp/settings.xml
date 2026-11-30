@@ -169,10 +169,10 @@
       <attribute name="tool" type="string" value="none"/>
     </data>
     <data name="middle">
-      <attribute name="tool" type="string" value="hand"/>
+      <attribute name="tool" type="string" value="selectRect"/>
     </data>
     <data name="right">
-      <attribute name="tool" type="string" value="none"/>
+      <attribute name="tool" type="string" value="selectRect"/>
     </data>
     <data name="stylus">
       <attribute name="tool" type="string" value="none"/>
@@ -246,7 +246,7 @@
       <attribute name="size" type="string" value="MEDIUM"/>
     </data>
     <data name="pen">
-      <attribute name="color" type="hex" value="ff000000"/>
+      <attribute name="color" type="hex" value="ff26a269"/>
       <attribute name="drawingType" type="string" value="default"/>
       <attribute name="fill" type="int" value="0"/>
       <attribute name="fillAlpha" type="int" value="128"/>
