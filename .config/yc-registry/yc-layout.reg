@@ -182,3 +182,12 @@ Windows Registry Editor Version 5.00
 [HKEY_CURRENT_USER\Control Panel\International\🌎🌏🌍]
 "Calendar"="Gregorian"
 
+;; chromium, check chrome://policy
+;; unlike official google chrome at
+;; HKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome
+[HKEY_CURRENT_USER\SOFTWARE\Policies\Chromium]
+"DefaultJavaScriptOptimizerSetting"=dword:00000002
+"AlwaysOpenPdfExternally"=dword:00000001
+;; use secure dns for annas-archive.gl
+"DnsOverHttpsMode"="secure"
+"DnsOverHttpsTemplates"="https://cloudflare-dns.com/dns-query"

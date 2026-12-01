@@ -78,17 +78,12 @@ git -C $HOME/Projects config pull.rebase true
 scoop install $HOME/.config/bucket/
 
 * launch ungoogled chromium
+https://github.com/NeverDecaf/chromium-web-store/releases
+https://github.com/gorhill/uBlock/releases
+https://github.com/gopasspw/gopassbridge
+
 install chrome web store
-go to github, search for ublock origin
-
-install ublock origin, disable remote fonts
-install gopassbridge
-install enhanced h264
-
-chrome://settings/security
-
-enable encrypted dns
-disable v8 engine optimisations
+and install the listed extensions
 
 * import private gpg key
 launch kleopatra, import .config/yc-private-key.asc
@@ -144,11 +139,6 @@ scantailor-advanced
 sumatrapdf
 ungoogled-chromium
 unison
-winscp
-claws-mail
-
-* or download and extract claws-mail myself
-https://www.claws-mail.org/
 
 * initialize msys2
 add environment variable for msys2
@@ -179,14 +169,9 @@ Info: Check Orphaned packages: pacman -Qdt
 
 base
 base-devel
-bison
 filesystem
-flex
-git
 mingw-w64-clang-x86_64-7zip
 mingw-w64-clang-x86_64-clang
-mingw-w64-clang-x86_64-clang-analyzer
-mingw-w64-clang-x86_64-clang-tools-extra
 mingw-w64-clang-x86_64-claws-mail
 mingw-w64-clang-x86_64-diffutils
 mingw-w64-clang-x86_64-emacs
@@ -195,10 +180,9 @@ mingw-w64-clang-x86_64-hunspell
 mingw-w64-clang-x86_64-hunspell-en
 mingw-w64-clang-x86_64-ledger
 mingw-w64-clang-x86_64-libetpan
-mingw-w64-clang-x86_64-lldb
-mingw-w64-clang-x86_64-llvm
 mingw-w64-clang-x86_64-mupdf-tools
 mingw-w64-clang-x86_64-notepad++
+mingw-w64-clang-x86_64-polyml
 mingw-w64-clang-x86_64-qrencode
 mingw-w64-clang-x86_64-quickjs
 mingw-w64-clang-x86_64-typst
