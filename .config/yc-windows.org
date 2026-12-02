@@ -1,3 +1,13 @@
+* create bootable usb from an uninfected computer
+copy all disk images to disk A
+format disk B with nixos live image
+boot computer with large ram from disk B
+use run NixOS from RAM option
+plug in disk A
+
+use woeusb to format disk B (nixos boot disk)
+with windows image from disk A
+
 * how to 7z split archive
 no compression, just copy, volume size 2048m
 
