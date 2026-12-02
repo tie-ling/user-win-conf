@@ -72,6 +72,20 @@ scoop bucket add versions
 # install programs
 scoop install [list]
 
+* install msys2 using the self extracting archive
+https://repo.msys2.org/distrib/msys2-x86_64-latest.sfx.exe
+
+use command to extract to default path C:\msys64
+
+.\msys2-base-x86_64-latest.sfx.exe -y -oC:\
+
+setx HOME "C:\Users\User"
+
+exit and restart the terminal
+
+run
+cd $HOME
+C:\msys64\msys2_shell.cmd
 
 * enable ssh agent
 # By default, the ssh-agent service is disabled. Configure it to start automatically.
@@ -154,7 +168,6 @@ git
 gopass
 gopass-jsonapi
 gpg4win
-msys2
 mtpcopy
 nomacs
 openvpn
@@ -168,10 +181,11 @@ unison
 add environment variable for msys2
 
 #+begin_src
-C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Users\User\scoop\apps\gpg4win\current\Gpg4win\..\GnuPG\bin;C:\Users\User\scoop\apps\msys2\current\clang64\bin;C:\Users\User\scoop\shims
+C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Users\User\scoop\apps\gpg4win\current\Gpg4win\..\GnuPG\bin;C:\msys64\clang64\bin;C:\Users\User\scoop\shims
 #+end_src
 
-setx path "%path%;C:\Users\User\scoop\apps\msys2\current\clang64\bin;C:\Users\User\scoop\shims"
+setx path "C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Users\User\scoop\apps\gpg4win\current\Gpg4win\..\GnuPG\bin;C:\msys64\clang64\bin;C:\Users\User\scoop\shims"
+
 
 inside powershell terminal, run msys2 command to initialize it.
 msys2
@@ -183,8 +197,13 @@ pacman-key --populate
 Update packages: pacman -Syu
 
 * install emacs and friends
-inside powershell terminal, run clang64
-clang64
+save the package list to a file
+
+convert windows line endings to unix line endings
+sed -i 's/\r//g' Desktop/msys2-package-list.txt
+
+install all packages
+while read i; do pacman -S --noconfirm $i; done < Desktop/msys2-package-list.txt
 
 Info: Generate installed list: pacman -Qqe
 Info: Install packages: pacman -S
@@ -223,40 +242,40 @@ inside powershell terminal, run
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Emacs Client.lnk")
-  $Shortcut.TargetPath = "$env:USERPROFILE\scoop\apps\msys2\current\clang64\bin\emacsclientw.exe"
+  $Shortcut.TargetPath = "C:\msys64\clang64\bin\emacsclientw.exe"
   $Shortcut.Arguments = '-c -n -a ""'
   $Shortcut.WorkingDirectory = "$env:USERPROFILE\Projects"
   $Shortcut.Save()
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\WezTerm.lnk")
-  $Shortcut.TargetPath = "$env:USERPROFILE\scoop\apps\msys2\current\clang64\bin\wezterm-gui.exe"
+  $Shortcut.TargetPath = "C:\msys64\clang64\bin\wezterm-gui.exe"
   $Shortcut.Save()
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Notepad++.lnk")
-  $Shortcut.TargetPath = "$env:USERPROFILE\scoop\apps\msys2\current\clang64\lib\notepad++\notepad++.exe"
+  $Shortcut.TargetPath = "C:\msys64\clang64\lib\notepad++\notepad++.exe"
   $Shortcut.Save()
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\VLC Media Player.lnk")
-  $Shortcut.TargetPath = "$env:USERPROFILE\scoop\apps\msys2\current\clang64\bin\vlc.exe"
+  $Shortcut.TargetPath = "C:\msys64\clang64\bin\vlc.exe"
   $Shortcut.Save()
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Xournal++.lnk")
-  $Shortcut.TargetPath = "$env:USERPROFILE\scoop\apps\msys2\current\clang64\bin\xournalpp-wrapper.exe"
+  $Shortcut.TargetPath = "C:\msys64\clang64\bin\xournalpp-wrapper.exe"
   $Shortcut.Save()
 
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Rufus.lnk")
-  $Shortcut.TargetPath = "$env:USERPROFILE\scoop\apps\msys2\current\ucrt64\bin\rufus.exe"
+  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\rufus.exe"
   $Shortcut.Save()
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Claws-Mail.lnk")
-  $Shortcut.TargetPath = "$env:USERPROFILE\scoop\apps\msys2\current\clang64\bin\claws-mail.exe"
+  $Shortcut.TargetPath = "C:\msys64\clang64\bin\claws-mail.exe"
   $Shortcut.Save()
 #+end_src
 
@@ -271,7 +290,7 @@ extract *.aff and *.dic files
 from
 $HOME/.config/hunspell-de.zip
 to
-C:\Users\User\scoop\apps\msys2\current\clang64\share\hunspell
+C:\msys64\clang64\share\hunspell
 
 * install huion k58/w58 driver
 

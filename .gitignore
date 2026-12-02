@@ -1,5 +1,6 @@
 *~
 .android
+.bash_history
 .config/mupdf
 .config/scoop
 .dbus-keyrings
