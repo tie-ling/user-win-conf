@@ -87,6 +87,9 @@
   :mode ("\\.sml\\'")
   :ensure t)
 
+;; for gopass passwords
+(use-package clean-mode
+  :mode ("\\.com\\'"))
 
 (use-package ledger-mode
   :ensure t

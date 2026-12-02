@@ -7,7 +7,7 @@ local config = wezterm.config_builder()
 
 -- This is where you actually apply your config choices.
 -- Use -NoProfile to speed up powershell startup
-config.default_prog = { 'powershell', '-NoProfile' }
+config.default_prog = { 'cmd.exe' }
 config.color_scheme = 'Modus-Operandi'
 -- Usage of wezterm ssh with ssh-agent
 -- https://github.com/wezterm/wezterm/discussions/5541

@@ -1,3 +1,8 @@
+* how to 7z split archive
+no compression, just copy, volume size 2048m
+
+7zz a -t7z -m0=Copy -v2048m office.7z ProPlus2024Retail.img
+
 * installation disk image
 https://massgrave.dev/windows_ltsc_links
 https://massgrave.dev/office_c2r_links
@@ -11,17 +16,30 @@ Office: avoid M365 version, use ProPlus2024Retail.img
 
 download the hevc video extension 3MB disk image
 
-* 7z split archive
-no compression, just copy, volume size 2048m
-
-7zz a -t7z -m0=Copy -v2048m office.7z ProPlus2024Retail.img
-
-* copy drivers, office, .ssh dir and registry settings to windows install disk
+* download drivers before hand
 https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-5000-series/amd-ryzen-5-pro-5650u.html
+
+* copy files
+** my data
+- download dir
+- book dir
+- xournal xopp files
+- clawsmail password db file
+- .ssh dir
+- .git dir
+- project .git dir
+- registry settings
+
+** installation image
+- windows
+- office
+- drivers
 
 * Boot to BIOS and erase disk
 
 * Install Windows LTSC
+
+* Disconnect Internet
 
 * Bypass Windows 11 Internet and Microsoft Account Requirements
 
@@ -32,60 +50,33 @@ start ms-cxh:localonly
 
 and press Enter.
 
-* Disconnect Internet
-
 * use IoT edition license key for better hardware support
 for Windows 11 LTSC IoT 2024, after installation:
 
 slmgr.vbs /ipk CGK42-GYN6Y-VD22B-BX98W-J8JXD
 
-* copy .ssh dir to $HOME/
-
-* import all my registry settings and reboot
-import reg file from install disc
-
-* on another computer Download drivers from official website
-fujitsu install u9311 (without m) driver
-
-* Install drivers
-
-* Windows Accessibility
-Visual Effects, Disable Animation.  Alway Show scrollbars.
-Transparency Effects.
-
-* enable bitlocker without microsoft account
+* enable bitlocker before copying anything
 plug in an external drive.  launch control panel applet.
 
 save bitlocker key to external drive.  start encryption
 
-* connect to hotspot
-set to metered connection
+* restore my data
+** my data
+- claws-mail, libetpan prebuilt packages
+- download dir
+- book dir
+- xournal xopp files
+- clawsmail password db file
+- .ssh dir
+- .git repo
+- project .git repo
+- registry settings
+** copy driver
 
-* scoop
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+* import all my registry settings and reboot
+import reg file from install disc
 
-scoop install git
-scoop bucket add extras
-scoop bucket add versions
-
-# install programs
-scoop install [list]
-
-* install msys2 using the self extracting archive
-https://repo.msys2.org/distrib/msys2-x86_64-latest.sfx.exe
-
-use command to extract to default path C:\msys64
-
-.\msys2-base-x86_64-latest.sfx.exe -y -oC:\
-
-setx HOME "C:\Users\User"
-
-exit and restart the terminal
-
-run
-cd $HOME
-C:\msys64\msys2_shell.cmd
+* install all drivers
 
 * enable ssh agent
 # By default, the ssh-agent service is disabled. Configure it to start automatically.
@@ -104,99 +95,40 @@ ssh-add
 # tell git to use ssh.exe
 git config --global core.sshCommand "'C:\Windows\System32\OpenSSH\ssh.exe'"
 
-* clone git repo
-git clone git@github.com:tie-ling/user-win-conf
-mv user-win-conf/.git $HOME/
-git reset --hard
 
-git clone git@github.com:tie-ling/user-projects $HOME/Projects
-git -C $HOME/Projects config pull.rebase true
+* INFO: prioritize msys2
+because msys2 builds from source, and uses exclusively Free Software
+it has mirrors around the world and is faster and more secure.
 
-* install my own scoop bucket
-scoop install $HOME/.config/bucket/
+* environment variables
+setx HOME "C:\Users\User"
+setx PATH "%PATH%;C:\msys64\clang64\bin"
 
-* launch ungoogled chromium
-https://github.com/NeverDecaf/chromium-web-store/releases
-https://github.com/gorhill/uBlock/releases
-https://github.com/gopasspw/gopassbridge
+exit and restart terminal to apply
 
-install chrome web store
-and install the listed extensions
+* install msys2 using the self extracting archive
+https://repo.msys2.org/distrib/msys2-x86_64-latest.sfx.exe
 
-* import private gpg key
-launch kleopatra, import .config/yc-private-key.asc
+use command to extract to default path C:\msys64
 
-* backup bitlocker key
-right click bitlocker key, use kleopatra to encrypt
+.\msys2-base-x86_64-latest.sfx.exe -y -oC:\
 
-save bitlocker key to password repo
+run
+cd $HOME
+C:\msys64\msys2_shell.cmd
 
-* install office
-
-* activate windows
-massgrave.dev
-
-irm https://get.activated.win | iex
-
-* activate office with kms not Ohook
-
-* limit battery charge to 80%
-
-* launch powerpoint, then login fh-account
-do not login the account inside windows settings.
-
-* set login password and pin
-
-* powerpoint language
-With your document open:
-
-Press ALT+F11
-
-If you don't see a window labeled "Immediate", press CTRL+G to make it appear.
-
-Type this into the Immediate window then press ENTER:
-
-activepresentation.DefaultLanguageID = msoLanguageIDGerman
-
-* scoop backup
-run powershell command
-pwsh: (scoop export | ConvertFrom-Json).apps.name
-7zip
-adb
-audacity
-git
-gopass
-gopass-jsonapi
-gpg4win
-mtpcopy
-nomacs
-openvpn
-pdfcpu
-scantailor-advanced
-sumatrapdf
-ungoogled-chromium
-unison
-
-* initialize msys2
-add environment variable for msys2
-
-#+begin_src
-C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Users\User\scoop\apps\gpg4win\current\Gpg4win\..\GnuPG\bin;C:\msys64\clang64\bin;C:\Users\User\scoop\shims
-#+end_src
-
-setx path "C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Users\User\scoop\apps\gpg4win\current\Gpg4win\..\GnuPG\bin;C:\msys64\clang64\bin;C:\Users\User\scoop\shims"
-
-
-inside powershell terminal, run msys2 command to initialize it.
-msys2
-
-Run:
+* if msys2 not initialized
 pacman-key --init
 pacman-key --populate
 
-Update packages: pacman -Syu
-
 * install emacs and friends
+Update msys2 itself and packages: pacman -Syu
+Generate installed list: pacman -Qqe
+Install packages: pacman -S
+Remove packages with deps: pacman -Rs [package]
+Check Orphaned packages: pacman -Qdt
+
+* how to msys2 package list
 save the package list to a file
 
 convert windows line endings to unix line endings
@@ -205,15 +137,12 @@ sed -i 's/\r//g' Desktop/msys2-package-list.txt
 install all packages
 while read i; do pacman -S --noconfirm $i; done < Desktop/msys2-package-list.txt
 
-Info: Generate installed list: pacman -Qqe
-Info: Install packages: pacman -S
-Info: Remove packages with deps: pacman -Rs [package]
-Info: Check Orphaned packages: pacman -Qdt
-
+* msys2 package lit
 base
 base-devel
 filesystem
 mingw-w64-clang-x86_64-7zip
+mingw-w64-clang-x86_64-android-tools
 mingw-w64-clang-x86_64-clang
 mingw-w64-clang-x86_64-claws-mail
 mingw-w64-clang-x86_64-diffutils
@@ -234,6 +163,53 @@ mingw-w64-clang-x86_64-wezterm
 mingw-w64-clang-x86_64-xournalpp
 mingw-w64-ucrt-x86_64-rufus
 msys2-runtime
+
+* install scoop
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+
+scoop bucket add extras
+
+* scoop install programs from list
+use msys2 shell, follow "how to msys2 package list"
+
+* scoop app list
+generate list: (scoop export | ConvertFrom-Json).apps.name
+
+audacity
+gopass
+gopass-jsonapi
+gpg4win
+mtpcopy
+nomacs
+openvpn
+pdfcpu
+scantailor-advanced
+sumatrapdf
+ungoogled-chromium
+unison
+
+* launch ungoogled chromium
+https://github.com/NeverDecaf/chromium-web-store/releases
+https://github.com/gorhill/uBlock/releases
+https://github.com/gopasspw/gopassbridge
+
+install chrome web store
+and install the listed extensions
+
+* gopass setup, import private gpg key
+C:/Users/User/scoop/apps/gpg4win/current/GnuPG/bin/gpg.exe --import ~/.config/yc-private-key.asc
+
+* backup bitlocker key
+emacs open ~/gopass/bitlocker/COMPUTER_NAME.gpg
+save bitlocker key to password repo
+
+* install office
+
+* activate windows and office
+irm https://get.activated.win | iex
+
+* limit battery charge to 80%
 
 * add shortcut for emacs
 inside powershell terminal, run
@@ -286,16 +262,15 @@ inside powershell terminal, run
 #+end_src
 
 * german dictionary for the hunspell spellchecker
-extract *.aff and *.dic files
-from
-$HOME/.config/hunspell-de.zip
-to
-C:\msys64\clang64\share\hunspell
+note to self: 7z x [extract with fullpath] command includes ARCHIVE_NAME in path
+whereas: 7z e [extract] does not
+
+7z e -oC:\msys64\clang64\share\hunspell $HOME/.config/hunspell-de.zip
 
 * install huion k58/w58 driver
 
 * disable cpu boost when plugged in
-go to eshell, run
+go to cmd.exe
 
 powercfg /q to show all normal options
 PowerCfg /qh show all hidden plus normal options
@@ -333,32 +308,8 @@ processor performance boost mode: disabled
 go to windows settings, (win+I), go to system, power and battery.  enable battery saver
 at all times, for both plugged in and on battery
 
-* Fix slow PowerShell Start up after DotNet update
-When PowerShell starts to become slow at startup, an update of the
-.NET framework might be the cause. To speed up again, use ngen.exe on
-PowerShell's assemblies. It generate native images for an assembly and
-its dependencies and install them in the Native Images Cache.
 
-Run this as *Administrator*
+* set login password and pin
 
-#+begin_src
-# Source - https://stackoverflow.com/a/59343705
-# Posted by Theo
-# Retrieved 2026-11-19, License - CC BY-SA 4.0
-
-$env:PATH = [Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()
-[AppDomain]::CurrentDomain.GetAssemblies() | ForEach-Object {
-    $path = $_.Location
-    if ($path) { 
-        $name = Split-Path $path -Leaf
-        Write-Host -ForegroundColor Yellow "`r`nRunning ngen.exe on '$name'"
-        ngen.exe install $path /nologo
-    }
-}
-#+end_src
-
-Use NoProfile to speed-up powershell startup, inside wezterm config:
-#+begin_src
--- Use -NoProfile to speed up powershell startup
-config.default_prog = { 'powershell', '-NoProfile' }
-#+end_src
+* launch powerpoint, then login fh-account
+do not login the account inside windows settings.
