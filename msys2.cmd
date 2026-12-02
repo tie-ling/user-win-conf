@@ -1,1 +1,1 @@
-C:\msys64\msys2_shell.cmd -defterm -here -full-path -no-start
+C:\msys64\msys2_shell.cmd -ucrt64 -defterm -here -full-path -no-start

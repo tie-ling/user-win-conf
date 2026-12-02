@@ -356,3 +356,14 @@ at all times, for both plugged in and on battery
 
 * launch powerpoint, then login fh-account
 do not login the account inside windows settings.
+
+* huion w58
+use zadig-np from scoop nonportable
+
+launch zadig from start menu, in the menu bar, click Options, click
+List All Devices
+
+PenTablet has three interfaces, (0,1,2), for all of them replace
+default Windows HID driver with WinUSB driver.
+
+Then launch OpenTabletDriver and profit.
