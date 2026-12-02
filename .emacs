@@ -1,5 +1,9 @@
 ;;; -*- lexical-binding: t -*-
 
+;; deal with msys2 environment windows paths
+(setq package-gnupghome-dir "/c/Users/User/.emacs.d/elpa/gnupg")
+(setenv "GNUPGHOME" "/c/Users/User/.gnupg")
+
 (global-unset-key (kbd "C-z"))
 
 ;; UTF-8 as default encoding
@@ -126,7 +130,7 @@
   (ispell-dictionary "de_DE,en_US")
   ;; For saving words to the personal dictionary, don't infer it from
   ;; the locale, otherwise it would save to ~/.hunspell_de_DE.
-  (ispell-personal-dictionary "~/hunspell_personal_dictionary")
+  (ispell-personal-dictionary "~/.config/hunspell_personal_dictionary")
   :config
   ;; ispell-set-spellchecker-params has to be called
   ;; before ispell-hunspell-add-multi-dic will work

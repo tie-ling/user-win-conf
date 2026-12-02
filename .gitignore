@@ -5,6 +5,7 @@
 .config/scoop
 .dbus-keyrings
 .emacs.d
+.gnupg
 .lesshst
 .local
 .ssh/known_hosts
@@ -12,15 +13,12 @@
 .unison/ar*
 .unison/fp*
 3D Objects
-sys-conf
 AppData/Local
 AppData/LocalLow
 AppData/Roaming/Claws-mail
 AppData/Roaming/Microsoft
 AppData/Roaming/Notepad++
 AppData/Roaming/Verein zur Förderung eines Deutschen Forschungsnetzes
-AppData/Roaming/gnupg
-AppData/Roaming/gpg4win
 AppData/Roaming/vlc
 Application Data
 Contacts
@@ -30,6 +28,7 @@ Documents
 Downloads
 Favorites
 IntelGraphicsProfiles
+Links
 Local Settings
 Music
 My Documents
@@ -56,3 +55,4 @@ scoop/persist/sumatrapdf/sumatrapdfcache
 scoop/persist/ungoogled-chromium
 scoop/persist/winscp
 scoop/shims
+sys-conf

@@ -49,8 +49,8 @@ https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen
 - .ssh dir
 - .git dir
 - project .git dir
-- registry settings and this file itself
-  ~/.config dif
+- this file itself and registry settings
+  .config dir
 
 ** installation image
 - windows
@@ -124,7 +124,7 @@ it has mirrors around the world and is faster and more secure.
 
 * environment variables
 setx HOME "C:\Users\User"
-setx PATH "%PATH%;C:\msys64\clang64\bin"
+setx PATH "%PATH%;C:\msys64\ucrt64\bin;C:\msys64\usr\bin"
 
 exit and restart terminal to apply
 
@@ -156,6 +156,9 @@ save the package list to a file
 convert windows line endings to unix line endings
 sed -i 's/\r//g' Desktop/msys2-package-list.txt
 
+update package source
+pacman -Syu
+
 install all packages
 while read i; do pacman -S --noconfirm $i; done < Desktop/msys2-package-list.txt
 
@@ -163,37 +166,42 @@ while read i; do pacman -S --noconfirm $i; done < Desktop/msys2-package-list.txt
 base
 base-devel
 filesystem
-mingw-w64-clang-x86_64-7zip
-mingw-w64-clang-x86_64-android-tools
-mingw-w64-clang-x86_64-clang
-mingw-w64-clang-x86_64-claws-mail
-mingw-w64-clang-x86_64-diffutils
-mingw-w64-clang-x86_64-emacs
-mingw-w64-clang-x86_64-git
-mingw-w64-clang-x86_64-hunspell
-mingw-w64-clang-x86_64-hunspell-en
-mingw-w64-clang-x86_64-ledger
-mingw-w64-clang-x86_64-libetpan
-mingw-w64-clang-x86_64-mupdf-tools
-mingw-w64-clang-x86_64-notepad++
-mingw-w64-clang-x86_64-polyml
-mingw-w64-clang-x86_64-qrencode
-mingw-w64-clang-x86_64-quickjs
-mingw-w64-clang-x86_64-typst
-mingw-w64-clang-x86_64-vlc
-mingw-w64-clang-x86_64-wezterm
-mingw-w64-clang-x86_64-xournalpp
+mingw-w64-ucrt-x86_64-7zip
+mingw-w64-ucrt-x86_64-android-tools
+mingw-w64-ucrt-x86_64-claws-mail
+mingw-w64-ucrt-x86_64-diffutils
+mingw-w64-ucrt-x86_64-emacs
+mingw-w64-ucrt-x86_64-git
+mingw-w64-ucrt-x86_64-hunspell
+mingw-w64-ucrt-x86_64-hunspell-en
+mingw-w64-ucrt-x86_64-ledger
+mingw-w64-ucrt-x86_64-libetpan
+mingw-w64-ucrt-x86_64-mupdf-tools
+mingw-w64-ucrt-x86_64-notepad++
+mingw-w64-ucrt-x86_64-polyml
+mingw-w64-ucrt-x86_64-qrencode
+mingw-w64-ucrt-x86_64-quickjs
+mingw-w64-ucrt-x86_64-typst
+mingw-w64-ucrt-x86_64-vlc
+mingw-w64-ucrt-x86_64-wezterm
+mingw-w64-ucrt-x86_64-xournalpp
 mingw-w64-ucrt-x86_64-rufus
 msys2-runtime
 
-* install scoop
+* install scoop in powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 
 scoop bucket add extras
 
 * scoop install programs from list
-use msys2 shell, follow "how to msys2 package list"
+save the package list to a file
+
+convert windows line endings to unix line endings
+sed -i 's/\r//g' Desktop/msys2-package-list.txt
+
+create a space separated package list
+while read i; do printf "$i "; done < Desktop/scoop-package-list.txt
 
 * scoop app list
 generate list: (scoop export | ConvertFrom-Json).apps.name
@@ -201,10 +209,8 @@ generate list: (scoop export | ConvertFrom-Json).apps.name
 audacity
 gopass
 gopass-jsonapi
-gpg4win
 mtpcopy
 nomacs
-openvpn
 pdfcpu
 scantailor-advanced
 sumatrapdf
@@ -220,15 +226,29 @@ install chrome web store
 and install the listed extensions
 
 * gopass setup, import private gpg key
-C:/Users/User/scoop/apps/gpg4win/current/GnuPG/bin/gpg.exe --import ~/.config/yc-private-key.asc
+first import key
+gpg --import ~/.config/yc-gpg-private-key.asc
+
+then show signature
+gpg --list-signatures
+
+set as default key and ultimate trust
+echo 'default-key:0:"C482128EC34E9F8C95BE350B2621EA5C7C514013' | gpgconf --change-options gpg
+
+`6` corresponds to ultimate trust in GnuPG's ownertrust format
+printf '%s:6:\n' "C482128EC34E9F8C95BE350B2621EA5C7C514013" | gpg --import-ownertrust
+
+* run emacs for the first time
+emacs # NOT emacsclient
 
 * backup bitlocker key
-emacs open ~/gopass/bitlocker/COMPUTER_NAME.gpg
+emacs open ~/gopass/bitlocker/COMPUTER_NAME.txt.gpg
 save bitlocker key to password repo
 
 * install office
 
 * activate windows and office
+inside powershell
 irm https://get.activated.win | iex
 
 * limit battery charge to 80%
@@ -240,29 +260,29 @@ inside powershell terminal, run
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Emacs Client.lnk")
-  $Shortcut.TargetPath = "C:\msys64\clang64\bin\emacsclientw.exe"
+  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\emacsclientw.exe"
   $Shortcut.Arguments = '-c -n -a ""'
   $Shortcut.WorkingDirectory = "$env:USERPROFILE\Projects"
   $Shortcut.Save()
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\WezTerm.lnk")
-  $Shortcut.TargetPath = "C:\msys64\clang64\bin\wezterm-gui.exe"
+  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\wezterm-gui.exe"
   $Shortcut.Save()
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Notepad++.lnk")
-  $Shortcut.TargetPath = "C:\msys64\clang64\lib\notepad++\notepad++.exe"
+  $Shortcut.TargetPath = "C:\msys64\ucrt64\lib\notepad++\notepad++.exe"
   $Shortcut.Save()
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\VLC Media Player.lnk")
-  $Shortcut.TargetPath = "C:\msys64\clang64\bin\vlc.exe"
+  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\vlc.exe"
   $Shortcut.Save()
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Xournal++.lnk")
-  $Shortcut.TargetPath = "C:\msys64\clang64\bin\xournalpp-wrapper.exe"
+  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\xournalpp-wrapper.exe"
   $Shortcut.Save()
 
 
@@ -273,7 +293,7 @@ inside powershell terminal, run
 
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Claws-Mail.lnk")
-  $Shortcut.TargetPath = "C:\msys64\clang64\bin\claws-mail.exe"
+  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\claws-mail.exe"
   $Shortcut.Save()
 #+end_src
 
@@ -287,7 +307,8 @@ inside powershell terminal, run
 note to self: 7z x [extract with fullpath] command includes ARCHIVE_NAME in path
 whereas: 7z e [extract] does not
 
-7z e -oC:\msys64\clang64\share\hunspell $HOME/.config/hunspell-de.zip
+inside msys2 shell
+7z e -o/ucrt64/share/hunspell $HOME/.config/hunspell-de.zip
 
 * install huion k58/w58 driver
 
@@ -310,15 +331,15 @@ Subgroup GUID: 54533251-82be-4824-96c1-47b60b740d00  (Processor power management
       Possible Setting Index: 000
       Possible Setting Friendly Name: Disabled
 
-; disable processor boost
+# disable processor boost
 powercfg /SETACVALUEINDEX 381b4222-f694-41f0-9685-ff5bb260df2e SUB_PROCESSOR PERFBOOSTMODE 000
 powercfg /SETDCVALUEINDEX 381b4222-f694-41f0-9685-ff5bb260df2e SUB_PROCESSOR PERFBOOSTMODE 000
 
-; set minimum cpu to 5%
+# set minimum cpu to 5%
 powercfg  /SETACVALUEINDEX 381b4222-f694-41f0-9685-ff5bb260df2e SUB_PROCESSOR  PROCTHROTTLEMIN 0x00000005
 powercfg  /SETDCVALUEINDEX 381b4222-f694-41f0-9685-ff5bb260df2e SUB_PROCESSOR  PROCTHROTTLEMIN 0x00000005
 
-; enable energy saver at all times
+# enable energy saver at all times
 powercfg /SETACVALUEINDEX 381b4222-f694-41f0-9685-ff5bb260df2e SUB_ENERGYSAVER ESBATTTHRESHOLD 0x00000064
 powercfg /SETDCVALUEINDEX 381b4222-f694-41f0-9685-ff5bb260df2e SUB_ENERGYSAVER ESBATTTHRESHOLD 0x00000064
 

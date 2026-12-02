@@ -1,7 +1,7 @@
 Windows Registry Editor Version 5.00
 
-; Registers Claws Mail (MSYS2 CLANG64) as a mailto: handler for the current user.
-; Adjust the path below if MSYS2 lives elsewhere (e.g. C:\msys64\clang64\bin).
+; Registers Claws Mail (MSYS2 UCRT64) as a mailto: handler for the current user.
+; Adjust the path below if MSYS2 lives elsewhere (e.g. C:\msys64\ucrt64\bin).
 ; Afterwards choose it in Settings > Apps > Default apps > "MAILTO".
 ;
 ; To undo it, delete the key HKEY_CURRENT_USER\Software\Classes\ClawsMail.mailto 
@@ -14,21 +14,21 @@ Windows Registry Editor Version 5.00
 "FriendlyTypeName"="Claws Mail"
 
 [HKEY_CURRENT_USER\Software\Classes\ClawsMail.mailto\DefaultIcon]
-@="\"C:\\msys64\\clang64\\bin\\claws-mail.exe\",0"
+@="\"C:\\msys64\\ucrt64\\bin\\claws-mail.exe\",0"
 
 [HKEY_CURRENT_USER\Software\Classes\ClawsMail.mailto\shell\open\command]
-@="\"C:\\msys64\\clang64\\bin\\claws-mail.exe\" --compose \"%1\""
+@="\"C:\\msys64\\ucrt64\\bin\\claws-mail.exe\" --compose \"%1\""
 
 [HKEY_CURRENT_USER\Software\Clients\Mail\Claws Mail]
 @="Claws Mail"
 
 [HKEY_CURRENT_USER\Software\Clients\Mail\Claws Mail\shell\open\command]
-@="\"C:\\msys64\\clang64\\bin\\claws-mail.exe\""
+@="\"C:\\msys64\\ucrt64\\bin\\claws-mail.exe\""
 
 [HKEY_CURRENT_USER\Software\Clients\Mail\Claws Mail\Capabilities]
 "ApplicationName"="Claws Mail"
 "ApplicationDescription"="GTK based e-mail client"
-"ApplicationIcon"="\"C:\\msys64\\clang64\\bin\\claws-mail.exe\",0"
+"ApplicationIcon"="\"C:\\msys64\\ucrt64\\bin\\claws-mail.exe\",0"
 
 [HKEY_CURRENT_USER\Software\Clients\Mail\Claws Mail\Capabilities\URLAssociations]
 "mailto"="ClawsMail.mailto"
