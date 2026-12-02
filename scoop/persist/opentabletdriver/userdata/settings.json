@@ -4,7 +4,7 @@
     {
       "Tablet": "Huion K58",
       "OutputMode": {
-        "Path": "OpenTabletDriver.Desktop.Output.AbsoluteMode",
+        "Path": "VoiDPlugins.OutputMode.VMultiAbsoluteMode",
         "Settings": [],
         "Enable": true
       },
@@ -19,14 +19,14 @@
         },
         "Tablet": {
           "Width": 203.2,
-          "Height": 127.0,
+          "Height": 114.299995,
           "X": 101.6,
-          "Y": 63.5,
+          "Y": 63.77609,
           "Rotation": 0.0
         },
         "EnableClipping": true,
         "EnableAreaLimiting": false,
-        "LockAspectRatio": false
+        "LockAspectRatio": true
       },
       "RelativeModeSettings": {
         "XSensitivity": 10.0,

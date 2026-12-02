@@ -1,5 +1,4 @@
 *~
-scoop/persist/opentabletdriver/userdata/Logs
 .android
 .bash_history
 .config/mupdf
@@ -52,6 +51,13 @@ scoop/bucket
 scoop/buckets
 scoop/cache
 scoop/persist/msys2
+scoop/persist/opentabletdriver/userdata/Backup
+scoop/persist/opentabletdriver/userdata/Cache
+scoop/persist/opentabletdriver/userdata/Logs
+scoop/persist/opentabletdriver/userdata/Plugins
+scoop/persist/opentabletdriver/userdata/Recording
+scoop/persist/opentabletdriver/userdata/Temp
+scoop/persist/opentabletdriver/userdata/Trash
 scoop/persist/sumatrapdf/sumatrapdfcache
 scoop/persist/ungoogled-chromium
 scoop/persist/winscp

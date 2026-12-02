@@ -367,3 +367,11 @@ PenTablet has three interfaces, (0,1,2), for all of them replace
 default Windows HID driver with WinUSB driver.
 
 Then launch OpenTabletDriver and profit.
+
+* OpenTabletDriver Windows Ink
+https://github.com/X9VoiD/vmulti-bin/releases/
+https://github.com/X9VoiD/VoiDPlugins/wiki/WindowsInk
+
+in short
+1. download and install VMulti driver
+2. inside OTD, install WindowsInk and VMultiMode plugin
