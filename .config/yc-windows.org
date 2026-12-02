@@ -375,3 +375,10 @@ https://github.com/X9VoiD/VoiDPlugins/wiki/WindowsInk
 in short
 1. download and install VMulti driver
 2. inside OTD, install WindowsInk and VMultiMode plugin
+
+
+autostart OTD
+
+powershell
+mkdir "C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
+cp "C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Scoop Apps\OpenTabletDriver.lnk" "C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
