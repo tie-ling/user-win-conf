@@ -4,6 +4,7 @@
 .config/mupdf
 .config/scoop
 .dbus-keyrings
+.emacs.d
 .lesshst
 .local
 .ssh/known_hosts
@@ -11,14 +12,15 @@
 .unison/ar*
 .unison/fp*
 3D Objects
+sys-conf
 AppData/Local
 AppData/LocalLow
-AppData/Roaming/.emacs.d
 AppData/Roaming/Claws-mail
 AppData/Roaming/Microsoft
-AppData/Roaming/Verein zur Förderung eines Deutschen Forschungsnetzes
 AppData/Roaming/Notepad++
+AppData/Roaming/Verein zur Förderung eines Deutschen Forschungsnetzes
 AppData/Roaming/gnupg
+AppData/Roaming/gpg4win
 AppData/Roaming/vlc
 Application Data
 Contacts
