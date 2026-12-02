@@ -49,7 +49,8 @@ https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen
 - .ssh dir
 - .git dir
 - project .git dir
-- registry settings
+- registry settings and this file itself
+  ~/.config dif
 
 ** installation image
 - windows
