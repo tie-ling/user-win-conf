@@ -26,11 +26,22 @@ Office: avoid M365 version, use ProPlus2024Retail.img
 
 download the hevc video extension 3MB disk image
 
+* verify checksum
+https://files.rg-adguard.net/search
+go to terminal, run sha256sum
+
+4f59662a96fc1da48c1b415d6c369d08af55ddd64e8f1c84e0166d9e50405d7a
+en-us_windows_11_iot_enterprise_ltsc_2024_x64_dvd_f6b14814.iso
+
+02f37e711cbdd6fe1cac593ac8bf986ca1603cd3542be9c158f520ed3cf400be
+Office 2024 (v.16.0.17928.20148)/English/en-us_ProPlus2024Retail.img
+
 * download drivers before hand
 https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-5000-series/amd-ryzen-5-pro-5650u.html
 
 * copy files
 ** my data
+- claws-mail, libetpan, polyml prebuilt packages
 - download dir
 - book dir
 - xournal xopp files
@@ -72,7 +83,7 @@ save bitlocker key to external drive.  start encryption
 
 * restore my data
 ** my data
-- claws-mail, libetpan prebuilt packages
+- claws-mail, libetpan, polyml prebuilt packages
 - download dir
 - book dir
 - xournal xopp files
