@@ -1,19 +1,43 @@
+* installation disk image
+https://massgrave.dev/windows_ltsc_links
+https://massgrave.dev/office_c2r_links
+https://massgrave.dev/unsupported_products_activation#hevc-video-extensions
+SW_DVD5_HEVC_Codec_64BIT_MultiLang_-14_MLF_X24-09979.ISO
+
+use windows ltsc to avoid annoying built-in apps and adverts
+use retail version of office to disable powerpoint designer
+
+Office: avoid M365 version, use ProPlus2024Retail.img
+
+download the hevc video extension 3MB disk image
+
 * 7z split archive
 no compression, just copy, volume size 2048m
 
-7zz a -t7z -m0=Copy -v2048m office.7z O365ProPlusRetail.img
+7zz a -t7z -m0=Copy -v2048m office.7z ProPlus2024Retail.img
 
 * copy drivers, office, .ssh dir and registry settings to windows install disk
+https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen-pro-5000-series/amd-ryzen-5-pro-5650u.html
 
 * Boot to BIOS and erase disk
 
 * Install Windows LTSC
 
+* Bypass Windows 11 Internet and Microsoft Account Requirements
+
+OOBE: When you see the "Is this the right country or region" screen,
+press Shift + F10 to open a command prompt.  Type
+
+start ms-cxh:localonly
+
+and press Enter.
+
 * Disconnect Internet
 
-* In Out-of-Box-Experience create "User" user
+* use IoT edition license key for better hardware support
+for Windows 11 LTSC IoT 2024, after installation:
 
-* Skip all data collection
+slmgr.vbs /ipk CGK42-GYN6Y-VD22B-BX98W-J8JXD
 
 * copy .ssh dir to $HOME/
 
