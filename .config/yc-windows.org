@@ -362,19 +362,22 @@ at all times, for both plugged in and on battery
 
 * set login password and pin
 
-* launch powerpoint, then login fh-account
-do not login the account inside windows settings.
+* launch powerpoint, then login my own personal account
+gyuchen86@outlook.com
 
+do not login the account inside windows settings.
+do not login school account, which can be locked anytime
 * huion w58
 use zadig-np from scoop nonportable
 
 launch zadig from start menu, in the menu bar, click Options, click
 List All Devices
 
-PenTablet has three interfaces, (0,1,2), for all of them replace
+PenTablet has three interfaces, (0,1,2), for only interface 0, replace
 default Windows HID driver with WinUSB driver.
 
-Then launch OpenTabletDriver and profit.
+Then launch OpenTabletDriver and profit.  If the tablet is recognized
+but unresponsive, unplug and then reconnect the tablet.
 
 * OpenTabletDriver Windows Ink
 https://github.com/X9VoiD/vmulti-bin/releases/
