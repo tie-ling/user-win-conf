@@ -72,6 +72,8 @@ start ms-cxh:localonly
 
 and press Enter.
 
+Use the "User" as anonymized user name.
+
 * use IoT edition license key for better hardware support
 for Windows 11 LTSC IoT 2024, after installation:
 
@@ -194,6 +196,10 @@ Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 
 scoop bucket add extras
 
+# for zadig, which fixes graphical tablets
+scoop bucket add nonportable
+
+
 * scoop install programs from list
 save the package list to a file
 
@@ -216,6 +222,8 @@ scantailor-advanced
 sumatrapdf
 ungoogled-chromium
 unison
+opentabletdriver
+zadig-np
 
 * launch ungoogled chromium
 https://github.com/NeverDecaf/chromium-web-store/releases
@@ -239,6 +247,8 @@ echo 'default-key:0:"C482128EC34E9F8C95BE350B2621EA5C7C514013' | gpgconf --chang
 printf '%s:6:\n' "C482128EC34E9F8C95BE350B2621EA5C7C514013" | gpg --import-ownertrust
 
 * run emacs for the first time
+create emacs gpg keyring dir
+mkdir -p /c/Users/User/.emacs.d/elpa/gnupg/
 emacs # NOT emacsclient
 
 * backup bitlocker key
@@ -309,8 +319,6 @@ whereas: 7z e [extract] does not
 
 inside msys2 shell
 7z e -o/ucrt64/share/hunspell $HOME/.config/hunspell-de.zip
-
-* install huion k58/w58 driver
 
 * disable cpu boost when plugged in
 go to cmd.exe
