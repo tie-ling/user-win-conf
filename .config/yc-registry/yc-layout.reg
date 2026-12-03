@@ -191,3 +191,7 @@ Windows Registry Editor Version 5.00
 ;; use secure dns for annas-archive.gl
 "DnsOverHttpsMode"="secure"
 "DnsOverHttpsTemplates"="https://cloudflare-dns.com/dns-query"
+
+;; native messaging host for ungoogled-chromium
+[HKEY_CURRENT_USER\Software\Chromium\NativeMessagingHosts\com.justwatch.gopass]
+@="C:\\Users\\User\\AppData\\Local\\gopass\\chromium\\com.justwatch.gopass.json"
