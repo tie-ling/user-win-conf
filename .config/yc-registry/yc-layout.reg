@@ -191,6 +191,10 @@ Windows Registry Editor Version 5.00
 ;; use secure dns for annas-archive.gl
 "DnsOverHttpsMode"="secure"
 "DnsOverHttpsTemplates"="https://cloudflare-dns.com/dns-query"
+;; set chromium user data dir to a fixed location
+"UserDataDir"="C:\\Users\\User\\AppData\\Roaming\\ungoogled-chromium\\User Data"
+;; disable password manager
+"PasswordManagerEnabled"=dword:00000000
 
 ;; native messaging host for ungoogled-chromium
 [HKEY_CURRENT_USER\Software\Chromium\NativeMessagingHosts\com.justwatch.gopass]

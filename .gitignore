@@ -19,6 +19,7 @@ AppData/Roaming/Claws-mail
 AppData/Roaming/Microsoft
 AppData/Roaming/Notepad++
 AppData/Roaming/Verein zur Förderung eines Deutschen Forschungsnetzes
+AppData/Roaming/ungoogled-chromium
 AppData/Roaming/vlc
 Application Data
 Contacts
@@ -34,7 +35,6 @@ Music
 My Documents
 NTUSER.DAT*
 NetHood
-OpenVPN/log
 Pictures
 PrintHood
 Projects
@@ -47,10 +47,8 @@ Templates
 Videos
 ntuser.ini
 scoop/apps
-scoop/bucket
 scoop/buckets
 scoop/cache
-scoop/persist/msys2
 scoop/persist/opentabletdriver/userdata/Backup
 scoop/persist/opentabletdriver/userdata/Cache
 scoop/persist/opentabletdriver/userdata/Logs
