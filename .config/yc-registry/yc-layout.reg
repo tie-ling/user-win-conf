@@ -68,6 +68,16 @@ Windows Registry Editor Version 5.00
 [HKEY_CURRENT_USER\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32]
 @=""
 
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+; enable snap layout via maximize button
+"EnableSnapAssistFlyout"=dword:00000001
+; disable snap bar when I drag a window to the top of the screen
+"EnableSnapBar"=dword:00000000
+
+; disable clipboard history to avoid embarassing contents
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System]
+"AllowClipboardHistory"=dword:00000000
+
 ; enable long path
 ; https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation
 [HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem]
@@ -79,6 +89,9 @@ Windows Registry Editor Version 5.00
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings]
 "ExcludeWUDriversInQualityUpdate"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Device Metadata]
+"PreventDeviceMetadataFromNetwork"=dword:00000001
 
 ; keyboard layout
 ; preload en-us, en-us-intl, de-de layout
@@ -195,6 +208,14 @@ Windows Registry Editor Version 5.00
 "UserDataDir"="C:\\Users\\User\\AppData\\Roaming\\ungoogled-chromium\\User Data"
 ;; disable password manager
 "PasswordManagerEnabled"=dword:00000000
+[HKEY_CURRENT_USER\SOFTWARE\Policies\Chromium\ForcedLanguages]
+;; add support and spellchecking for different languages
+"1"="en-US"
+"2"="de-DE"
+"3"="zh-CN"
+[HKEY_CURRENT_USER\SOFTWARE\Policies\Chromium\SpellcheckLanguage]
+"1" = "en-US"
+"2" = "de-DE"
 
 ;; native messaging host for ungoogled-chromium
 [HKEY_CURRENT_USER\Software\Chromium\NativeMessagingHosts\com.justwatch.gopass]
@@ -241,3 +262,34 @@ Windows Registry Editor Version 5.00
 [HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\SystemGuard]
 "Enabled"=dword:00000001
 
+;; windows visual effects
+Windows Registry Editor Version 5.00
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects]
+; value 1: adjust for best appearance
+; value 2: adjust for best performance
+; value 3 allow user customization
+"VisualFXSetting"=dword:00000002
+
+; if needed, go to sysdm.cpl and adjust settings
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+; enable font smoothing
+"FontSmoothing"="2"
+; do not show window contents while resizing
+"DragFullWindows"="0"
+
+
+; default deny all inbound requests and do not ask
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WindowsFirewall]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile]
+"DefaultInboundAction"=dword:00000001
+"DisableNotifications"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile]
+"DefaultInboundAction"=dword:00000001
+"DisableNotifications"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile]
+"DefaultInboundAction"=dword:00000001
+"DisableNotifications"=dword:00000001

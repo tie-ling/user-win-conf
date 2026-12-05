@@ -82,6 +82,9 @@ slmgr.vbs /ipk CGK42-GYN6Y-VD22B-BX98W-J8JXD
 * enable bitlocker before copying anything
 plug in an external drive.  launch control panel applet.
 
+goto powershell
+Get-ControlPanelItem 'BitLocker Drive Encryption' | Show-ControlPanelItem
+
 save bitlocker key to external drive.  start encryption
 
 * restore my data
@@ -305,6 +308,17 @@ inside powershell terminal, run
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Claws-Mail.lnk")
   $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\claws-mail.exe"
   $Shortcut.Save()
+
+  $WshShell = New-Object -COMObject WScript.Shell
+  $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\TigerVNC.lnk")
+  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\winvnc4.exe"
+  $Shortcut.Save()
+
+  $WshShell = New-Object -COMObject WScript.Shell
+  $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\TigerVNC Viewer.lnk")
+  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\vncviewer.exe"
+  $Shortcut.Save()
+
 #+end_src
 
 * pin Start Menu to Quick Access for easier access to the programs

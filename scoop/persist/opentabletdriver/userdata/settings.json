@@ -4,8 +4,17 @@
     {
       "Tablet": "Huion K58",
       "OutputMode": {
-        "Path": "VoiDPlugins.OutputMode.VMultiAbsoluteMode",
-        "Settings": [],
+        "Path": "VoiDPlugins.OutputMode.WinInkAbsoluteMode",
+        "Settings": [
+          {
+            "Property": "Sync",
+            "Value": null
+          },
+          {
+            "Property": "ForcedSync",
+            "Value": null
+          }
+        ],
         "Enable": true
       },
       "Filters": [],
