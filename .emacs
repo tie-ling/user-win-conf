@@ -169,4 +169,4 @@
                  vertico))
  '(woman-manpath
    '("/usr/man" "/usr/share/man" "/usr/local/man"
-     "c:/users/user/scoop/apps/msys2/current/clang64/share/man")))
+     "c:/msys64/ucrt64/share/man")))

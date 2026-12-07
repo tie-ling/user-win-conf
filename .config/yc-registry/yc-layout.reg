@@ -215,7 +215,7 @@ Windows Registry Editor Version 5.00
 "3"="zh-CN"
 [HKEY_CURRENT_USER\SOFTWARE\Policies\Chromium\SpellcheckLanguage]
 "1" = "en-US"
-"2" = "de-DE"
+"2" = "de"
 
 ;; native messaging host for ungoogled-chromium
 [HKEY_CURRENT_USER\Software\Chromium\NativeMessagingHosts\com.justwatch.gopass]
