@@ -1,0 +1,31 @@
+% ConTeXt Packaging Scripts
+% https://github.com/gucci-on-fleek/context-packaging
+% SPDX-License-Identifier: CC0-1.0+
+% SPDX-FileCopyrightText: 2026 Max Chernoff
+
+% This TeX Live-specific file updates the ConTeXt LMTX filename cache if the
+% system ls-R files are modified (typically by mktexlsr). It also sets the
+% default paper size from the context-papersize.tex file which TeX Live
+% creates/updates (in tlpkg/TLPaper.pm).
+
+% Hans has moved the filename cache updating code into his upstream, so we only
+% need to include the module here.
+\usemodule[texlive]
+
+% Report our version number in the log file.
+\startluacode
+    -- Get the distribution details and a logging handle.
+    local reporter = logs.reporter("distribution")
+    local details = resolvers.getdetails()
+
+    -- Print the header information.
+    reporter()
+    reporter("This installation of ConTeXt is *NOT* provided by the ConTeXt Team; see below for details.")
+
+
+    -- Allow loading all packages
+    environment.arguments.fragile = true
+\stopluacode
+
+% Set the default paper size
+\readsysfile{context-papersize.tex}{}{}

@@ -1,0 +1,108 @@
+Original file location
+
+cp /ucrt64/share/texmf-dist/tex/context/texlive/cont-sys.mkiv
+~/texmf/tex/context/user/
+
+Original error message
+User@DESKTOP-OPTR3JD UCRT64 ~/Projects/tex
+$ context cn-diet.tex
+
+resolvers       | formats | executing runner 'run luatex format': C:/msys64/ucrt64/bin/luatex --jobname="cn-diet" --socket --shell-escape --fmt=C:/msys64/ucrt64/var/lib/texmf/luatex-cache/context/0399a8df3aef8d154781d0a9c2b8e28d/formats/luatex/cont-en.fmt --lua=C:/msys64/ucrt64/var/lib/texmf/luatex-cache/context/0399a8df3aef8d154781d0a9c2b8e28d/formats/luatex/cont-en.lui cont-yes.mkiv --c:currentrun=1 --c:fulljobname="./cn-diet.tex" --c:input="./cn-diet.tex" --c:kindofrun=1 --c:maxnofruns=9 --c:texmfbinpath="C:/msys64/ucrt64/bin"
+This is LuaTeX, Version 1.24.0 (TeX Live 2026/Built by MSYS2 project)
+ system commands enabled.
+open source     > level 1, order 1, name 'C:/msys64/ucrt64/share/texmf-dist/tex/context/base/mkiv/cont-yes.mkiv'
+system          >
+system          > ConTeXt  ver: 2026.09.10 10:02 MKIV  fmt: 2026.12.8  int: english/english
+system          >
+system          > 'cont-new.mkiv' loaded
+open source     > level 2, order 2, name 'C:/msys64/ucrt64/share/texmf-dist/tex/context/base/mkiv/cont-new.mkiv'
+system          > beware: some patches loaded from cont-new.mkiv
+close source    > level 2, order 2, name 'C:/msys64/ucrt64/share/texmf-dist/tex/context/base/mkiv/cont-new.mkiv'
+system          > 'cont-sys.mkiv' loaded
+open source     > level 2, order 3, name 'C:/msys64/ucrt64/share/texmf-dist/tex/context/texlive/cont-sys.mkiv'
+modules         > 'texlive' is loaded
+open source     > level 3, order 4, name 'C:/msys64/ucrt64/share/texmf-dist/tex/context/modules/mkiv/m-texlive.mkiv'
+resolvers       > lua > loading file 'C:/msys64/ucrt64/share/texmf-dist/tex/context/base/mkiv/data-tld.lua' succeeded
+resolvers       > caches >
+resolvers       > caches > checking patched texlive setup (suboptimal)
+resolvers       > caches > the file database and lsr files are within the 60 seconds time window
+resolvers       > caches >
+close source    > level 3, order 4, name 'C:/msys64/ucrt64/share/texmf-dist/tex/context/modules/mkiv/m-texlive.mkiv'
+distribution    >
+distribution    > This installation of ConTeXt is *NOT* provided by the ConTeXt Team; see below for details.
+
+lua error       > lua error on line 62 in file C:/msys64/ucrt64/share/texmf-dist/tex/context/texlive/cont-sys.mkiv:
+
+[ctxlua]:12: attempt to index a nil value (field 'private')
+stack traceback:
+        [ctxlua]:12: in main chunk
+
+17         -- Get the distribution details and a logging handle.
+18         local reporter = logs.reporter("distribution")
+19         local details = resolvers.getdetails()
+20
+21         -- Print the header information.
+22         reporter()
+23         reporter("This installation of ConTeXt is *NOT* provided by the ConTeXt Team; see below for details.")
+24
+25         -- Print the distribution and package version information.
+26         reporter("Distribution name: %s %s",
+27 >>          details.private.distribution_name, -- "TeX Live"
+28             details.private.distribution_version -- "2026"
+29         )
+30         reporter(
+31             "Package version:   %s %s",
+32             tokens.getters.macro("contextversion"), -- "2026.02.19 11:49"
+33             details.private.package_revision -- "A"
+34         )
+35
+36         -- If the installation has been further modified from the original TeX Live
+37         -- distribution, also print the version of the TeX Live distribution it was
+
+mtx-context     | fatal error: return code: 1
+
+
+Claude output
+
+This looks like a bug in MSYS2's ConTeXt packaging, not something you did wrong. ConTeXt is mostly working: it loaded `cont-yes.mkiv` and `cont-new.mkiv`. The crash comes from the MSYS2-specific file `tex/context/texlive/cont-sys.mkiv`. It only prints a banner ("This installation of ConTeXt is *NOT* provided by the ConTeXt Team..."), but it assumes `resolvers.getdetails()` returns a `private` field, and here it doesn't. I don't know why that field is missing, and I haven't verified the fix below.
+
+**1. Check for a package update**
+
+```bash
+pacman -Syu
+```
+
+If the package was patched since your version, that fixes it.
+
+**2. Override `cont-sys.mkiv` locally**
+
+Copy the file into your user tree and remove the banner code:
+
+```bash
+mkdir -p ~/texmf/tex/context/user
+cp /ucrt64/share/texmf-dist/tex/context/texlive/cont-sys.mkiv ~/texmf/tex/context/user/
+```
+
+Open the copy and delete the `\ctxlua{ ... }` block that prints the distribution info. That's the part containing `details.private.distribution_name`, around line 62 in your trace. Leave the rest (the `m-texlive` module loading) alone, since that sets up the cache handling.
+
+Then check which copy wins:
+
+```bash
+mtxrun --generate
+mtxrun --find-file cont-sys.mkiv --all
+```
+
+Your copy in `~/texmf` should be listed first. If the MSYS2 one comes first, put your copy in the directory you run `context` from instead. Your working directory is searched first.
+
+**3. Rebuild the formats**
+
+```bash
+context --make
+context cn-diet.tex
+```
+
+`cont-sys.mkiv` is baked into the format at build time, so the rebuild is required.
+
+**If it still fails**
+
+Paste the new output. It's also worth reporting to the MSYS2 maintainers (MINGW-packages on GitHub), since the stock package shouldn't crash on first run.
