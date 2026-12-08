@@ -1,0 +1,13 @@
+7zip
+audacity
+gopass
+gopass-jsonapi
+mtpcopy
+nomacs
+opentabletdriver
+pdfcpu
+scantailor-advanced
+sumatrapdf
+ungoogled-chromium
+unison
+zadig-np
