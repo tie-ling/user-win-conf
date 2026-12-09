@@ -8,6 +8,8 @@
 .gnupg
 .lesshst
 .local
+.msmtp.log
+.newsrc.eld
 .ssh/known_hosts
 .unison/*.log
 .unison/ar*

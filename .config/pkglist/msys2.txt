@@ -9,6 +9,7 @@ mingw-w64-ucrt-x86_64-git
 mingw-w64-ucrt-x86_64-hunspell
 mingw-w64-ucrt-x86_64-hunspell-en
 mingw-w64-ucrt-x86_64-ledger
+mingw-w64-ucrt-x86_64-msmtp
 mingw-w64-ucrt-x86_64-mupdf-tools
 mingw-w64-ucrt-x86_64-notepad++
 mingw-w64-ucrt-x86_64-qrencode

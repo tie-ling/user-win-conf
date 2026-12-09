@@ -151,6 +151,34 @@
     (interactive)
     (mapcar #'yc/dired-open-single-file (dired-get-marked-files))))
 
+(use-package gnus
+  :ensure nil  ; built into Emacs
+  :custom
+  (user-full-name "Yuchen Guo")
+  (user-mail-address "gyuchen86@gmail.com")
+
+  ;; Mark messages as expirable with E and let Gnus move them to Trash
+  ;; when you leave the group (or run B x to expire immediately).
+  (nnmail-expiry-wait 'immediate)
+  (nnmail-expiry-target "nnimap+gmail:[Gmail]/Trash")
+
+  ;; Reading mail: Gmail IMAP
+  (gnus-select-method '(nnimap "gmail"
+                               (nnimap-address "imap.gmail.com")
+                               (nnimap-server-port 993)
+                               (nnimap-stream ssl)))
+
+  ;; Sending mail: msmtp
+  (message-send-mail-function 'message-send-mail-with-sendmail)
+  (sendmail-program "msmtp")
+  (message-sendmail-extra-arguments '("--read-envelope-from"))
+  (message-sendmail-f-is-evil t)
+  (mail-specify-envelope-from t)
+  (mail-envelope-from 'header)
+
+  ;; Gmail keeps sent mail itself, so don't store a duplicate
+  (gnus-message-archive-group nil))
+
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
