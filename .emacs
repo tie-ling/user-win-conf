@@ -74,12 +74,6 @@
   :custom
   (vertico-mode t))
 
-(use-package typst-ts-mode
-  :custom
-  (typst-ts-watch-options '("--open"))
-  :config
-  (keymap-set typst-ts-mode-map "C-c C-c" #'typst-ts-tmenu)
-  :ensure t)
 
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 
@@ -97,7 +91,7 @@
 
 (use-package ledger-mode
   :ensure t
-  :mode ("\\.hledger\\'" "\\.ledger\\'"))
+  :mode ("\\.ledger\\'"))
 
 (use-package org
   :config
@@ -157,16 +151,26 @@
   (user-full-name "Yuchen Guo")
   (user-mail-address "gyuchen86@gmail.com")
 
-  ;; Mark messages as expirable with E and let Gnus move them to Trash
-  ;; when you leave the group (or run B x to expire immediately).
-  (nnmail-expiry-wait 'immediate)
-  (nnmail-expiry-target "nnimap+gmail:[Gmail]/Trash")
-
   ;; Reading mail: Gmail IMAP
-  (gnus-select-method '(nnimap "gmail"
-                               (nnimap-address "imap.gmail.com")
-                               (nnimap-server-port 993)
-                               (nnimap-stream ssl)))
+  (gnus-select-method
+   '(nnimap "gmail"
+             (nnimap-address "imap.gmail.com")
+             (nnimap-server-port 993)
+             (nnimap-stream ssl)))
+
+  ;; show already read msgs
+  (gnus-parameters nil
+   '(("^nnimap\\+gmail:INBOX$" (display . all))))
+
+  ;; Offline mode via the Gnus Agent
+  ; enable the agent (nnimap is agentized automatically)
+  (gnus-agent t)
+  ; don't go online automatically
+  (gnus-agent-go-online nil)
+  ; push read/unread marks to the server when plugging in
+  (gnus-agent-synchronize-flags t)
+  ; queue outgoing mail while unplugged
+  (gnus-agent-queue-mail t)
 
   ;; Sending mail: msmtp
   (message-send-mail-function 'message-send-mail-with-sendmail)
@@ -176,8 +180,18 @@
   (mail-specify-envelope-from t)
   (mail-envelope-from 'header)
 
+  ;; skip the lengthy wait
+  (nnmail-expiry-wait 'never)
+
   ;; Gmail keeps sent mail itself, so don't store a duplicate
-  (gnus-message-archive-group nil))
+  (gnus-message-archive-group nil)
+  ;; some common path settings
+  (gnus-server-alist
+   '(("archive" nnfolder "archive"
+      (nnfolder-directory "~/Mail/archive")
+      (nnfolder-active-file "~/Mail/archive/active")
+      (nnfolder-get-new-mail nil)
+      (nnfolder-inhibit-expiry t)))))
 
 (custom-set-faces
  ;; custom-set-faces was added by Custom.

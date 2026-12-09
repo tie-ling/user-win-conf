@@ -1,0 +1,2 @@
+((my-inbox-group short nil ("INBOX")) ((agent-groups) false nil nil))
+((my-inbox-group (agent-groups "INBOX") (agent-predicate . short)) ((agent-groups) default (agent-predicate . false)))
