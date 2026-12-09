@@ -41,11 +41,9 @@ https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen-pro/ryzen
 
 * copy files
 ** my data
-- claws-mail, libetpan, polyml prebuilt packages
 - download dir
 - book dir
 - xournal xopp files
-- clawsmail password db file
 - .ssh dir
 - .git dir
 - project .git dir
@@ -89,11 +87,9 @@ save bitlocker key to external drive.  start encryption
 
 * restore my data
 ** my data
-- claws-mail, libetpan, polyml prebuilt packages
 - download dir
 - book dir
 - xournal xopp files
-- clawsmail password db file
 - .ssh dir
 - .git repo
 - project .git repo
@@ -268,11 +264,6 @@ inside powershell terminal, run
   $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Rufus.lnk")
   $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\rufus.exe"
-  $Shortcut.Save()
-
-  $WshShell = New-Object -COMObject WScript.Shell
-  $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Claws-Mail.lnk")
-  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\claws-mail.exe"
   $Shortcut.Save()
 
   $WshShell = New-Object -COMObject WScript.Shell
