@@ -1,76 +1,100 @@
 ;;; -*- lexical-binding: t -*-
 
 ;; deal with msys2 environment windows paths
+;; explicitly set gnupghome to be compatible with windows
 (setq package-gnupghome-dir "/c/Users/User/.emacs.d/elpa/gnupg")
 (setenv "GNUPGHOME" "/c/Users/User/.gnupg")
 
+;; I often inadvertently press C-z and freeze emacs
 (global-unset-key (kbd "C-z"))
 
-;; UTF-8 as default encoding
+;; UTF-8 as default encoding, and use unix style endings
 (set-language-environment 'utf-8)
 (set-default-coding-systems 'utf-8-unix)
 (set-keyboard-coding-system 'utf-8-unix)
 
-;; add this especially on Windows, else python output problem
-(set-terminal-coding-system 'utf-8-unix)
-
-;; to fix HELLO file slow-down: set all fontsets to consolas
+;; to fix HELLO file slow-down: disable font lookup and set all
+;; fontsets to consolas
 (set-fontset-font "fontset-default" '(#x00000 . #xfffff) "Consolas")
-;; then set han to yahei and emoji
+
+;; I need han script, set han script to yahei and emoji
 (set-fontset-font "fontset-default" 'han "Microsoft Yahei UI")
 (set-fontset-font "fontset-default" 'emoji "Segoe UI Emoji")
 
 (use-package emacs
   :bind
+  ;; keyboard shortcuts for input methods needs to be (interactive),
+  ;; so I wrote some lambda functions for them.
   (("C-c i c" . (lambda () (interactive) (set-input-method "pyim")))
    ("C-c i g" . (lambda () (interactive) (set-input-method "german")))
    ("C-c i t" . (lambda () (interactive) (set-input-method "TeX")))
    ("M-o" . other-window))
 
   :custom
-  ;; for syncing org agenda after git pull
+  ;; don't ask, just revert the buffer to the latest version whenever
+  ;; a file is changed
   (global-auto-revert-mode t)
+  ;; use auto-fill everywhere, to keep line-width under control
   (auto-fill-function 'do-auto-fill t)
+  ;; week starts on monday for me
   (calendar-week-start-day 1)
+  ;; do not be case sensitive when using completion feature
   (completion-ignore-case t)
+  ;; i mainly type german, if not typing english
   (default-input-method "german")
+  ;; i hide task bar to maximize screen real estate, but battery
+  ;; status is important
   (display-battery-mode t)
+  ;; same goes for current time
   (display-time-mode t)
+  ;; make all parens auto complete
   (electric-pair-mode t)
-  (enable-local-variables :safe)
+  ;; use spaces instead of tabs for indentation, more consistency
   (indent-tabs-mode nil)
+  ;; do not show a useless startup screen with the gnu logo on it
   (inhibit-startup-screen t)
+  ;; make features and functions discoverable
   (menu-bar-mode t)
-  (network-security-level 'paranoid)
+  ;; ignore ringing bell in terminal
   (ring-bell-function 'ignore)
+  ;; be case insensitive for buffer completion
   (read-buffer-completion-ignore-case t)
+  ;; same for file name completion
   (read-file-name-completion-ignore-case t)
+  ;; treesit languages that i use
   (treesit-language-source-alist
    '((sml "https://github.com/MatthewFluet/tree-sitter-sml" "v0.22.0" nil nil "cpp")
-     (typst "https://github.com/Ziqi-Yang/tree-sitter-typst" nil nil nil "cpp")
-     (nix "https://github.com/nix-community/tree-sitter-nix" "v0.3.0" nil nil "cpp")
-))
+     (nix "https://github.com/nix-community/tree-sitter-nix" "v0.3.0" nil nil "cpp")))
+  ;; always end files on a new line character
   (require-final-newline t)
+  ;; always show scroll bar, visually indicate position in a buffer
   (scroll-bar-mode t)
+  ;; pressing tab:  first try indent, then auto-complete
   (tab-always-indent 'complete)
+  ;; treat all use-package invocation as requiring installation,
+  ;; unless :ensure nil is set
+  (use-package-always-ensure t)
+  ;; view man pages on windows
+  (woman-manpath
+   '("/usr/man" "/usr/share/man" "/usr/local/man"
+     "c:/msys64/ucrt64/share/man"))
+  ;; disable tool bar with huge icons
   (tool-bar-mode nil))
 
-(use-package pyim
-  :ensure t)
+(use-package pyim)
 
 (use-package pyim-basedict
-  :ensure t
   :config
   (pyim-basedict-enable))
 
 (use-package shr
+  :ensure nil
   :custom
   (shr-cookie-policy nil)
   (shr-inhibit-images t)
   (shr-use-colors nil))
 
 (use-package vertico
-  :ensure t
   :custom
   (vertico-mode t))
 
@@ -78,24 +102,21 @@
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 
 (use-package nix-ts-mode
-  :mode ("\\.nix\\'")
-  :ensure t)
+  :mode ("\\.nix\\'"))
 
 (use-package sml-ts-mode
-  :mode ("\\.sml\\'")
-  :ensure t)
+  :mode ("\\.sml\\'"))
 
 ;; for gopass passwords
 (use-package clean-mode
+  :ensure nil
   :mode ("\\.com\\'"))
 
 (use-package ledger-mode
-  :ensure t
   :mode ("\\.ledger\\'"))
 
 (use-package org
-  :config
-  (set-face-attribute 'org-block nil :inherit 'fixed-pitch)
+  :ensure nil
   :bind
   (("C-c a" . org-agenda))
   :custom
@@ -110,15 +131,18 @@
      (tags . " %i %-12:c")
      (search . " %i %-12:c")))
   (org-directory "/Users/User/Projects/agenda/")
-  ;; Use full agenda file path to speed up loading
+
+  ;; Use full agenda file path to speed up loading on windows
   (org-agenda-files
    (mapcar #'(lambda (s) (concat "/Users/User/Projects/agenda/" s))
    '("future.org" "one-off.org" "repeat.org" "uni.org")))
+
   (org-agenda-span 'day)
   (org-display-custom-times nil)
   (org-time-stamp-custom-formats '("%m-%d" . "%H:%M")))
 
 (use-package ispell
+  :ensure nil
   :custom
   (ispell-program-name "hunspell")
   (ispell-dictionary "de_DE,en_US")
@@ -136,6 +160,7 @@
     (write-region "" nil ispell-personal-dictionary nil 0)))
 
 (use-package dired
+  :ensure nil
   :bind (:map dired-mode-map ("\\" . yc/dired-open-files))
   :config
   (defun yc/dired-open-single-file (s)
@@ -157,10 +182,6 @@
              (nnimap-address "imap.gmail.com")
              (nnimap-server-port 993)
              (nnimap-stream ssl)))
-
-  ;; show already read msgs
-  (gnus-parameters nil
-   '(("^nnimap\\+gmail:INBOX$" (display . all))))
 
   ;; Offline mode via the Gnus Agent
   ; enable the agent (nnimap is agentized automatically)
@@ -185,6 +206,7 @@
 
   ;; Gmail keeps sent mail itself, so don't store a duplicate
   (gnus-message-archive-group nil)
+
   ;; some common path settings
   (gnus-server-alist
    '(("archive" nnfolder "archive"
@@ -208,7 +230,4 @@
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
    '(ledger-mode nix-ts-mode pyim pyim-basedict sml-ts-mode typst-ts-mode
-                 vertico))
- '(woman-manpath
-   '("/usr/man" "/usr/share/man" "/usr/local/man"
-     "c:/msys64/ucrt64/share/man")))
+                 vertico)))

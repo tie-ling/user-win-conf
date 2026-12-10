@@ -1,4 +1,3 @@
-News/agent/nnimap
 *~
 .android
 .bash_history
@@ -7,6 +6,7 @@ News/agent/nnimap
 .dbus-keyrings
 .emacs.d
 .gnupg
+.history
 .lesshst
 .local
 .msmtp.log
@@ -38,6 +38,7 @@ Music
 My Documents
 NTUSER.DAT*
 NetHood
+News/agent/nnimap
 Pictures
 PrintHood
 Projects
