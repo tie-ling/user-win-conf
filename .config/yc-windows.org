@@ -186,7 +186,7 @@ create a space separated package list
 while read i; do printf "$i "; done < Desktop/scoop-package-list.txt
 
 * scoop app list
-generate list: (scoop export | ConvertFrom-Json).apps.name
+generate list: scoop export | jq -r '.apps.[].Name'
 
 see pkglist dir
 
@@ -256,24 +256,8 @@ inside powershell terminal, run
   $Shortcut.Save()
 
   $WshShell = New-Object -COMObject WScript.Shell
-  $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Xournal++.lnk")
-  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\xournalpp-wrapper.exe"
-  $Shortcut.Save()
-
-
-  $WshShell = New-Object -COMObject WScript.Shell
   $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\Rufus.lnk")
   $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\rufus.exe"
-  $Shortcut.Save()
-
-  $WshShell = New-Object -COMObject WScript.Shell
-  $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\TigerVNC.lnk")
-  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\winvnc4.exe"
-  $Shortcut.Save()
-
-  $WshShell = New-Object -COMObject WScript.Shell
-  $Shortcut = $WshShell.CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\MSYS2 Apps\TigerVNC Viewer.lnk")
-  $Shortcut.TargetPath = "C:\msys64\ucrt64\bin\vncviewer.exe"
   $Shortcut.Save()
 
 #+end_src

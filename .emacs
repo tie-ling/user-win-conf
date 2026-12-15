@@ -63,8 +63,7 @@
   (read-file-name-completion-ignore-case t)
   ;; treesit languages that i use
   (treesit-language-source-alist
-   '((sml "https://github.com/MatthewFluet/tree-sitter-sml" "v0.22.0" nil nil "cpp")
-     (nix "https://github.com/nix-community/tree-sitter-nix" "v0.3.0" nil nil "cpp")))
+   '((nix "https://github.com/nix-community/tree-sitter-nix" "v0.3.0" nil nil "cpp")))
   ;; always end files on a new line character
   (require-final-newline t)
   ;; always show scroll bar, visually indicate position in a buffer
@@ -98,14 +97,15 @@
   :custom
   (vertico-mode t))
 
+(use-package sml-mode
+  :mode ("\\.sml\\'")
+  :custom
+  (sml-program-name "poly"))
 
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 
 (use-package nix-ts-mode
   :mode ("\\.nix\\'"))
-
-(use-package sml-ts-mode
-  :mode ("\\.sml\\'"))
 
 ;; for gopass passwords
 (use-package clean-mode
