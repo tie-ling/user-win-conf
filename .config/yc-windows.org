@@ -335,13 +335,13 @@ Then launch OpenTabletDriver and profit.  If the tablet is recognized
 but unresponsive, unplug and then reconnect the tablet.
 
 * OpenTabletDriver Windows Ink
-https://github.com/X9VoiD/vmulti-bin/releases/
-https://github.com/X9VoiD/VoiDPlugins/wiki/WindowsInk
+https://github.com/Kuuuube/VoiDPlugins/wiki/WindowsPenPointer
 
-in short
-1. download and install VMulti driver
-2. inside OTD, install WindowsInk and VMultiMode plugin
+in short. launch OTD, go to menu bar, plugins, open plugin manager
 
+install Windows Pen Pointer plugin No extra third-party driver needed!
+
+Runs only as unpriviledged user
 
 autostart OTD
 
