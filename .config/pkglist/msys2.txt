@@ -16,6 +16,7 @@ mingw-w64-ucrt-x86_64-msmtp
 mingw-w64-ucrt-x86_64-mupdf-tools
 mingw-w64-ucrt-x86_64-notepad++
 mingw-w64-ucrt-x86_64-ocrmypdf
+mingw-w64-ucrt-x86_64-polyml
 mingw-w64-ucrt-x86_64-qrencode
 mingw-w64-ucrt-x86_64-rufus
 mingw-w64-ucrt-x86_64-tesseract-data-eng
