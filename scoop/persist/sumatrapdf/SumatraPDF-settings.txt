@@ -107,13 +107,13 @@ Themes [
 
 # You're not expected to change those manually
 UiLanguage = en
-WindowState = 1
+WindowState = 2
 WindowPos = -14 0 1948 2098
 FileStates [
 ]
 SessionData [
 ]
 TimeOfLastUpdateCheck = 0 0
-OpenCountWeek = 830
+OpenCountWeek = 832
 
 # Settings below are not recognized by the current version
