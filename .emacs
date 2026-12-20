@@ -2,8 +2,8 @@
 
 ;; deal with msys2 environment windows paths
 ;; explicitly set gnupghome to be compatible with windows
-(setq package-gnupghome-dir "/c/Users/User/.emacs.d/elpa/gnupg")
-(setenv "GNUPGHOME" "/c/Users/User/.gnupg")
+(setq package-gnupghome-dir "~/.emacs.d/elpa/gnupg")
+(setenv "GNUPGHOME" "~/.gnupg")
 
 ;; I often inadvertently press C-z and freeze emacs
 (global-unset-key (kbd "C-z"))
@@ -130,11 +130,11 @@
      (todo . " %i %-12:c")
      (tags . " %i %-12:c")
      (search . " %i %-12:c")))
-  (org-directory "/Users/User/Projects/agenda/")
+  (org-directory "~/Projects/agenda/")
 
   ;; Use full agenda file path to speed up loading on windows
   (org-agenda-files
-   (mapcar #'(lambda (s) (concat "/Users/User/Projects/agenda/" s))
+   (mapcar #'(lambda (s) (concat "~/Projects/agenda/" s))
    '("future.org" "one-off.org" "repeat.org" "uni.org")))
 
   (org-agenda-span 'day)
@@ -242,5 +242,4 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(ledger-mode nix-ts-mode pyim pyim-basedict sml-ts-mode typst-ts-mode
-                 vertico)))
+   '(ledger-mode nix-ts-mode pyim pyim-basedict vertico)))
