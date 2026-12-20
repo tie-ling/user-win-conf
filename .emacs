@@ -144,10 +144,10 @@
      (todo . " %i %-12:c")))
   ;; Use full agenda file path to speed up loading on windows
   (org-agenda-files
-   ("~/Projects/agenda/future.org"
-    "~/Projects/agenda/one-off.org"
-    "~/Projects/agenda/repeat.org"
-    "~/Projects/agenda/uni.org")))
+   '("~/Projects/agenda/future.org"
+     "~/Projects/agenda/one-off.org"
+     "~/Projects/agenda/repeat.org"
+     "~/Projects/agenda/uni.org")))
 
 (use-package ispell
   :ensure nil
