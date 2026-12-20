@@ -124,8 +124,10 @@
     "Configure `ispell-skip-region-alist' for `org-mode'."
     (make-local-variable 'ispell-skip-region-alist)
     (add-to-list 'ispell-skip-region-alist '(org-property-drawer-re))
+    (add-to-list 'ispell-skip-region-alist '("^#\\+.*$"))
+    ;; begin export must be after the broader #+.* skip region
     (add-to-list 'ispell-skip-region-alist '("^#\\+BEGIN_SRC" . "^#\\+END_SRC"))
-    (add-to-list 'ispell-skip-region-alist '("^#\\+.*$")))
+    (add-to-list 'ispell-skip-region-alist '("^#\\+BEGIN_EXPORT" . "^#\\+END_EXPORT")))
   :bind
   (("C-c a" . org-agenda))
   :custom
@@ -223,11 +225,6 @@
       (nnfolder-active-file "~/Mail/archive/active")
       (nnfolder-get-new-mail nil)
       (nnfolder-inhibit-expiry t)))))
-
-(use-package ox-koma-letter
-  :ensure nil  ; built into Emacs
-  :defer t
-  :after ox)
 
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
