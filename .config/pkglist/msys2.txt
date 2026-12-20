@@ -26,6 +26,7 @@ mingw-w64-ucrt-x86_64-texlive-lang-german
 mingw-w64-ucrt-x86_64-texlive-latex-extra
 mingw-w64-ucrt-x86_64-texlive-luatex
 mingw-w64-ucrt-x86_64-texlive-metapost
+mingw-w64-ucrt-x86_64-texlive-plain-generic
 mingw-w64-ucrt-x86_64-vlc
 mingw-w64-ucrt-x86_64-wezterm
 msys2-runtime

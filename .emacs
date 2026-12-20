@@ -174,11 +174,12 @@
   :ensure nil  ; built into Emacs
   :custom
   (user-full-name "Yuchen Guo")
-  (user-mail-address "gyuchen86@gmail.com")
+  (user-mail-address "guo@apvc.uk")
 
   ;; Reading mail: Gmail IMAP
   (gnus-select-method
    '(nnimap "gmail"
+             (nnimap-user "gyuchen86@gmail.com")
              (nnimap-address "imap.gmail.com")
              (nnimap-server-port 993)
              (nnimap-stream ssl)))
@@ -214,6 +215,18 @@
       (nnfolder-active-file "~/Mail/archive/active")
       (nnfolder-get-new-mail nil)
       (nnfolder-inhibit-expiry t)))))
+
+(use-package ox-latex
+  :ensure nil  ; built into Emacs
+  :defer t
+  :custom
+  (org-latex-compiler "lualatex")
+  :after ox)
+
+(use-package ox-koma-letter
+  :ensure nil  ; built into Emacs
+  :defer t
+  :after ox)
 
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
