@@ -117,29 +117,37 @@
 
 (use-package org
   :ensure nil
+  :hook
+  (org-mode . endless/org-ispell)
+  :config
+  (defun endless/org-ispell ()
+    "Configure `ispell-skip-region-alist' for `org-mode'."
+    (make-local-variable 'ispell-skip-region-alist)
+    (add-to-list 'ispell-skip-region-alist '(org-property-drawer-re))
+    (add-to-list 'ispell-skip-region-alist '("^#\\+BEGIN_SRC" . "^#\\+END_SRC"))
+    (add-to-list 'ispell-skip-region-alist '("^#\\+.*$")))
   :bind
   (("C-c a" . org-agenda))
   :custom
   (org-agenda-custom-commands '(("o" "Overdue TODOs" tags-todo "+TIMESTAMP<\"<today>\"")))
   (org-agenda-inhibit-startup t)
-  (org-agenda-window-setup 'current-window)
+  (org-agenda-span 'day)
   (org-agenda-start-with-log-mode nil)
+  (org-agenda-window-setup 'current-window)
+  (org-latex-compiler "lualatex")
   (org-clock-mode-line-total 'current)
+  (org-directory "~/Projects/agenda/")
+  (org-display-custom-times nil)
+  (org-time-stamp-custom-formats '("%m-%d" . "%H:%M"))
   (org-agenda-prefix-format
    '((agenda . " %i %?-12t% s")
-     (todo . " %i %-12:c")
-     (tags . " %i %-12:c")
-     (search . " %i %-12:c")))
-  (org-directory "~/Projects/agenda/")
-
+     (todo . " %i %-12:c")))
   ;; Use full agenda file path to speed up loading on windows
   (org-agenda-files
-   (mapcar #'(lambda (s) (concat "~/Projects/agenda/" s))
-   '("future.org" "one-off.org" "repeat.org" "uni.org")))
-
-  (org-agenda-span 'day)
-  (org-display-custom-times nil)
-  (org-time-stamp-custom-formats '("%m-%d" . "%H:%M")))
+   ("~/Projects/agenda/future.org"
+    "~/Projects/agenda/one-off.org"
+    "~/Projects/agenda/repeat.org"
+    "~/Projects/agenda/uni.org")))
 
 (use-package ispell
   :ensure nil
@@ -215,13 +223,6 @@
       (nnfolder-active-file "~/Mail/archive/active")
       (nnfolder-get-new-mail nil)
       (nnfolder-inhibit-expiry t)))))
-
-(use-package ox-latex
-  :ensure nil  ; built into Emacs
-  :defer t
-  :custom
-  (org-latex-compiler "lualatex")
-  :after ox)
 
 (use-package ox-koma-letter
   :ensure nil  ; built into Emacs
