@@ -195,32 +195,35 @@ Windows Registry Editor Version 5.00
 [HKEY_CURRENT_USER\Control Panel\International\🌎🌏🌍]
 "Calendar"="Gregorian"
 
-;; chromium, check chrome://policy
-;; unlike official google chrome at
-;; HKEY_LOCAL_MACHINE\Software\Policies\Google\Chrome
-[HKEY_CURRENT_USER\SOFTWARE\Policies\Chromium]
-"DefaultJavaScriptOptimizerSetting"=dword:00000002
+;; native messaging host for ungoogled-chromium
+[HKEY_CURRENT_USER\Software\Microsoft\Edge\NativeMessagingHosts\com.justwatch.gopass]
+@="C:\\Users\\User\\AppData\\Local\\gopass\\chromium\\com.justwatch.gopass.json"
+
+;; To enforce NewTabPageContentEnabled on a standalone, private PC
+;; (Windows Pro, Enterprise, or Education), you must simulate an MDM
+;; enrollment in the Windows Registry
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Enrollments\11111111-1111-1111-1111-111111111111]
+"EnrollmentState"=dword:00000001
+"UPN"="admin@local.test"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Provisioning\OMADM\Accounts\11111111-1111-1111-1111-111111111111]
+"Flags"=dword:00d6fb7f
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"NewTabPageContentEnabled"=dword:00000000
+"NewTabPageAllowedBackgroundTypes"=dword:00000003
+"NewTabPageQuickLinksEnabled"=dword:00000000
+"NewTabPageHideDefaultTopSites"=dword:00000001
 "AlwaysOpenPdfExternally"=dword:00000001
-;; use secure dns for annas-archive.gl
+"DefaultJavaScriptOptimizerSetting"=dword:00000002
 "DnsOverHttpsMode"="secure"
 "DnsOverHttpsTemplates"="https://cloudflare-dns.com/dns-query"
-;; set chromium user data dir to a fixed location
-"UserDataDir"="C:\\Users\\User\\AppData\\Roaming\\ungoogled-chromium\\User Data"
-;; disable password manager
 "PasswordManagerEnabled"=dword:00000000
-[HKEY_CURRENT_USER\SOFTWARE\Policies\Chromium\ForcedLanguages]
-;; add support and spellchecking for different languages
-"1"="en-US"
-"2"="de-DE"
-"3"="zh-CN"
+"EnhanceSecurityMode"=dword:00000001
 
-[HKEY_CURRENT_USER\SOFTWARE\Policies\Chromium\SpellcheckLanguage]
+[HKEY_CURRENT_USER\SOFTWARE\Policies\Microsoft\Edge\SpellcheckLanguage]
 "1" = "en-US"
 "2" = "de-DE"
-
-;; native messaging host for ungoogled-chromium
-[HKEY_CURRENT_USER\Software\Chromium\NativeMessagingHosts\com.justwatch.gopass]
-@="C:\\Users\\User\\AppData\\Local\\gopass\\chromium\\com.justwatch.gopass.json"
 
 ;; windows hardware based security features (device guard)
 

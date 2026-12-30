@@ -1,0 +1,4 @@
+# Unison preferences
+root = C:\Users\User\Documents\mybook
+root = ssh://bt-yc//home/yc/mybook
+sshargs = -C

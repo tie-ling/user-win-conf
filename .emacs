@@ -26,7 +26,7 @@
   ;; keyboard shortcuts for input methods needs to be (interactive),
   ;; so I wrote some lambda functions for them.
   (("C-c i c" . (lambda () (interactive) (set-input-method "pyim")))
-   ("C-c i g" . (lambda () (interactive) (set-input-method "german")))
+   ("C-c i g" . (lambda () (interactive) (set-input-method "german-prefix")))
    ("C-c i t" . (lambda () (interactive) (set-input-method "TeX")))
    ("M-o" . other-window))
 

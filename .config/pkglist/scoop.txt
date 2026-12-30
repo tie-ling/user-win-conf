@@ -8,6 +8,5 @@ opentabletdriver
 pdfcpu
 scantailor-advanced
 sumatrapdf
-ungoogled-chromium
 unison
 zadig-np

@@ -190,13 +190,19 @@ generate list: scoop export | jq -r '.apps.[].Name'
 
 see pkglist dir
 
-* launch ungoogled chromium
-https://github.com/NeverDecaf/chromium-web-store/releases
-https://github.com/gorhill/uBlock/releases
+* launch google chrome
+https://chromewebstore.google.com/detail/gopass-bridge/kkhfnlkhiapbiehimabddjbimfaijdhk
+https://microsoftedge.microsoft.com/addons/detail/ublock-origin-lite/cimighlppcgcoapaliogpjjdehbnofhn
+
+https://github.com/uBlockOrigin/uBOL-home
 https://github.com/gopasspw/gopassbridge
 
-install chrome web store
-and install the listed extensions
+in ublock origin lite, go to custom filters
+disable third party fonts with
+#+begin_src
+*$font
+#+end_src
+click "Save".
 
 * gopass setup, import private gpg key
 first import key

@@ -22,7 +22,7 @@ ShowFavorites = false
 ShowToc = true
 ShowLinks = false
 ShowStartPage = true
-SidebarDx = 516
+SidebarDx = 444
 ScrollbarInSinglePage = false
 SmoothScroll = false
 FastScrollOverScrollbar = false
@@ -107,13 +107,13 @@ Themes [
 
 # You're not expected to change those manually
 UiLanguage = en
-WindowState = 2
-WindowPos = -14 0 1948 2098
+WindowState = 1
+WindowPos = 1905 0 1950 2160
 FileStates [
 ]
 SessionData [
 ]
 TimeOfLastUpdateCheck = 0 0
-OpenCountWeek = 832
+OpenCountWeek = 834
 
 # Settings below are not recognized by the current version
